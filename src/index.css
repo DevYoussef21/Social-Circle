@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "@heroui/styles"; 
+@plugin "daisyui";
+
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: #0f172a;
+}
+
+
+
+
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "circl";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #efedff;
+  --color-base-300: #e4e2fb;
+  --color-base-content: #0b0b1a;
+  --color-primary: #4f46c7;
+  --color-primary-content: #ffffff;
+  --color-error: #dc2626;
+  --color-warning: #f59e0b;
+  --color-success: #16a34a;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "circl-dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0e0d1c;
+  --color-base-200: #1d1b3b;
+  --color-base-300: #2a2850;
+  --color-base-content: #f3f2ff;
+  --color-primary: #6a60f0;
+  --color-primary-content: #ffffff;
+  --color-error: #f87171;
+  --color-warning: #fbbf24;
+  --color-success: #4ade80;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
