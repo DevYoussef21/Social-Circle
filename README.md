@@ -1,78 +1,49 @@
-# React + TypeScript + Vite
+# Social Circle
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A social network front end where people post, comment, share, follow each other and save posts for later.
 
-Currently, two official plugins are available:
+**[Live site](https://social-circle-eta.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Social Circle login screen](docs/desktop.webp)
 
-## React Compiler
+## Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Create, edit, delete, like, share and bookmark posts
+- Comment on posts, and like, edit or delete comments
+- Profiles, follow suggestions and saved posts
+- Notifications with an unread count
+- Sign-up and login, with guest and signed-in pages kept apart
+- Responsive layout for phones and desktops
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Built with
 
-## Expanding the ESLint configuration
+React 19, TypeScript, Vite, TanStack Query, React Router, React Hook Form, Zod, Axios, Tailwind CSS and HeroUI.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The REST API is provided by Route Academy. This repository contains the front end.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## How it works
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Server data:** 20 typed hooks in `src/Hooks` wrap the requests for posts, comments, likes, follows and profiles.
+- **Keeping screens in sync:** after a change such as a like, TanStack Query invalidates the affected lists, so the feed, profile, saved posts and post page show the same state.
+- **Authentication:** an Axios interceptor adds the token to each request.
+- **Forms:** sign-up rules live in a Zod schema, and errors appear next to the field.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run it locally
 
+```bash
+git clone https://github.com/DevYoussef21/Social-Circle.git
+cd Social-Circle
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Then open the address shown in the terminal. No environment variables are needed.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Next steps
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Optimistic updates, so a like responds before the server does
+- Tests for the main flows
 
-```
+## Author
+
+Youssef Wael: [GitHub](https://github.com/DevYoussef21), [LinkedIn](https://www.linkedin.com/in/youssef-wael-a25149392/)
